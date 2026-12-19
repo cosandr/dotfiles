@@ -3,4 +3,4 @@ Host github.com
     User git
     PreferredAuthentications publickey
     IdentitiesOnly yes
-    IdentityFile ~/.ssh/id_ed25519.work
+    IdentityFile ~/.ssh/id_ecdsa.work

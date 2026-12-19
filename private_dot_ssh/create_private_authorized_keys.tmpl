@@ -1,9 +1,9 @@
 {{- if not .is.desktop }}
-{{ include "private_dot_ssh/private_desktop_ed25519.pub" | trim }}
+{{ include "private_dot_ssh/private_desktop_ecdsa.pub" | trim }}
 {{- end }}
 {{- if not .is.laptop }}
-{{ include "private_dot_ssh/private_laptop_ed25519.pub" | trim }}
+{{ include "private_dot_ssh/private_laptop_ecdsa.pub" | trim }}
 {{- end }}
 {{- if not .is.mac }}
-{{ include "private_dot_ssh/private_mac_ed25519.pub" | trim }}
+{{ include "private_dot_ssh/private_mac_ecdsa.pub" | trim }}
 {{- end }}
