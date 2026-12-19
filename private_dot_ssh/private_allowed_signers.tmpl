@@ -1,0 +1,7 @@
+{{ range glob (joinPath .chezmoi.sourceDir "private_dot_ssh" "*ecdsa*.pub") -}}
+{{ $.git.main_email }} namespaces="git" {{ include . | trim }}
+{{ end -}}
+{{ $work := joinPath .chezmoi.homeDir ".ssh" "id_ecdsa.work.pub" -}}
+{{ if stat $work -}}
+{{ .work.git_email }} namespaces="git" {{ include $work | trim }}
+{{ end -}}

@@ -1,5 +1,6 @@
-{{- if .is.windows }}
 [gpg]
+    format = ssh
+{{- if .is.windows }}
     program = C:\\Program Files (x86)\\gnupg\\bin\\gpg.exe
 {{- end }}
 [core]
@@ -10,10 +11,12 @@
     symlinks = true
 {{- end }}
     editor = vim
+[gpg "ssh"]
+    allowedSignersFile = ~/.ssh/allowed_signers
 [user]
     email = {{ .git.main_email }}
     name = {{ .git.main_name }}
-    signingkey = {{ get .gpg .gpg.default_key }}
+    signingkey = ~/.ssh/id_ecdsa.pub
 [alias]
 {{- if .is.windows }}
     add-urls = !python '{{ .chezmoi.sourceDir | replace "\\" "\\\\" }}\\dot_local\\bin\\executable_git-add-urls'
