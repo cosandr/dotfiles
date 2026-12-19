@@ -3,9 +3,7 @@
 {{- if stat (joinPath $home ".ssh/conf.d") }}
 Include conf.d/*
 {{- end }}
-{{- if .is.windows }}
-XAuthLocation "C:/Program Files/VcXsrv/xauth.exe"
-{{- else if .is.mac }}
+{{- if .is.mac }}
 XAuthLocation /opt/X11/bin/xauth
 
 {{- if exec "ssh" "-o" "UseKeychain=no" "-V" }}

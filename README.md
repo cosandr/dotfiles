@@ -73,8 +73,6 @@ chezmoi --source ~andrei/.local/share/chezmoi apply
 
 # gpg-agent
 
-On Windows start `"C:\Program Files (x86)\GnuPG\bin\gpgconf.exe" --launch gpg-agent` with Task Scheduler at login
-
 See [this](https://superuser.com/a/1329299) post.
 
 - Import public key on target, i.e. `gpg --export 273D94492E01567B | ssh andrei@theia gpg --import -`

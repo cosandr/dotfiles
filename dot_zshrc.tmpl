@@ -1,8 +1,6 @@
 {{- $gpg_path := "" -}}
 {{- if .is.mac -}}
 {{- $gpg_path = print .chezmoi.homeDir "/.gnupg/S.gpg-agent.extra" -}}
-{{- else if .is.windows -}}
-{{- $gpg_path = "127.0.0.1:4742" -}}
 {{- else -}}
 {{- $gpg_path = print "/run/user/" .chezmoi.uid "/gnupg/S.gpg-agent.extra" -}}
 {{- end -}}

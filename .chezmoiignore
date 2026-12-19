@@ -6,16 +6,6 @@ README.md
 update_secrets*
 update_config*
 install-caddy.sh
-{{- if .is.windows }}
-*
-!.gitconfig
-!.ssh
-!.ssh/config
-!.vimrc
-!AppData
-!Documents
-.ssh/*.pub
-{{- else }}
 {{- if not .is.mac }}
 Library/
 .local/bin/tilde-switch*
@@ -34,8 +24,6 @@ Library/
 .local/bin/xorg-*
 Library/Preferences/com.googlecode.iterm2.plist
 {{- end }} {{/* if not .is.mac */}}
-AppData/
-Documents/
 {{- if or .is.mac .is.root (and (not .is.desktop) (not .is.laptop)) }}
 # Ignore GUI app config files when not desktop or laptop
 .config/autostart
@@ -132,4 +120,3 @@ Documents/
 {{- if not (or (lookPath "polybar") (lookPath "waybar")) }}
 .local/bin/bar
 {{- end }}
-{{- end }} {{/* if .is.windows */}}

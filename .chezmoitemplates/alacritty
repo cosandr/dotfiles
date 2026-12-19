@@ -75,7 +75,7 @@ family = "Fira Code"
 style = "Regular"
 
 [[hints.enabled]]
-command = "{{ if .is.windows }}explorer{{ else if .is.mac }}open{{ else }}xdg-open{{ end }}"
+command = "{{ if .is.mac }}open{{ else }}xdg-open{{ end }}"
 post_processing = true
 regex = "(ipfs:|ipns:|magnet:|mailto:|gemini:|gopher:|https:|http:|news:|file:|git:|ssh:|ftp:)[^\u0000-\u001F\u007F-<>\"\\s{-}\\^⟨⟩`]+"
 
@@ -171,12 +171,7 @@ multiplier = 3
 save_to_clipboard = false
 semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
 
-{{- if .is.windows }}
-[shell]
-  program = "pwsh.exe"
-{{- end }}
-
 [window]
-decorations = "{{ if or .is.windows .is.mac (not (eq .sess "i3" "sway")) }}full{{ else }}none{{ end }}"
+decorations = "{{ if or .is.mac (not (eq .sess "i3" "sway")) }}full{{ else }}none{{ end }}"
 dynamic_title = true
 opacity = 1.0

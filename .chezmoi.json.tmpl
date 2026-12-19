@@ -1,5 +1,4 @@
 {
-{{- $is_windows := eq .chezmoi.os "windows" }}
 {{- $is_desktop := eq .chezmoi.hostname "desktop" }}
 {{- $is_mac := eq .chezmoi.os "darwin" }}
 {{- $is_linux := eq .chezmoi.os "linux" }}
@@ -15,14 +14,11 @@
       "linux": {{ $is_linux }},
       "mac": {{ $is_mac }},
       "root": {{ eq .chezmoi.username "root" }},
-      "server": {{ $is_server }},
-      "windows": {{ $is_windows }}
+      "server": {{ $is_server }}
     },
     "session_desktop": {{ if $is_server }}""{{ else }}{{ default "i3" (env "XDG_SESSION_DESKTOP") | quote }}{{ end }},
     "default_browser": {{ if $is_laptop }}"firefox-work.desktop"{{ else }}"firefox.desktop"{{ end }},
-{{- if not $is_windows }}
     "less_mouse": {{ contains "--mouse" (output "less" "--help") }},
-{{- end }}
     "font_size": {
       "alacritty": {{ if $is_mac }}14.0{{ else }}11.0{{ end }},
       "sublime": {{ if $is_mac }}15{{ else }}12{{ end }},
@@ -66,7 +62,6 @@
     },
 {{- end }}
     "source": [
-{{- if not $is_windows }}
       "{{ .chezmoi.homeDir }}/.zprezto/init.zsh",
       "{{ .chezmoi.homeDir }}/.cargo/env",
       "/opt/homebrew/opt/helm@3/share/zsh/site-functions",
@@ -83,7 +78,6 @@
       "/usr/share/zsh/site-functions/_podman",
       "/usr/share/zsh/site-functions/fzf",
       "/usr/bin/aws_zsh_completer.sh"
-{{- end }}
     ]
   }
 }
